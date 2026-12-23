@@ -95,13 +95,13 @@ export function BranchSwitcher() {
             className="space-y-5"
           >
             {/* Interactive embedded map matching the selected branch */}
-            <div className="overflow-hidden rounded-2xl border border-border bg-ice">
+            <div className="relative h-56 w-full overflow-hidden rounded-2xl border border-border bg-ice">
               <iframe
                 title={`Mapa de ubicación — ${activeLocation.name}`}
                 src={activeLocation.mapEmbedUrl}
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="block h-52 w-full border-0"
+                style={{ width: "100%", height: "100%", border: 0 }}
+                className="absolute inset-0 block h-full w-full border-0"
               />
             </div>
 
