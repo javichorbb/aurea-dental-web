@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F7FAFD;
+  --color-surface: #FFFFFF;
+  --color-ice: #EAF3FA;
+  --color-navy: #0C2340;
+  --color-navy-soft: #14355E;
+  --color-azure: #0369A1;
+  --color-azure-hover: #075985;
+  --color-sky: #38BDF8;
+  --color-sky-soft: #E0F2FE;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-on-dark-muted: #CBD5E1;
+  --color-border: #D8E6F2;
+  --color-border-dark: #1E3F6B;
+  --color-error: #B42318;
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-figtree), "Figtree", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 6rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100svh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--color-azure);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-azure);
+    color: var(--color-surface);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-navy);
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  summary {
+    text-underline-offset: 0.28em;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-azure);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border: 2px solid var(--color-canvas);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-azure);
+  }
+
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Tactile press feedback & pointer-fine hover gating (emil-design-eng) */
+.press-tactile {
+  transition: transform 150ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.press-tactile:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift-card {
+    transition: transform 240ms var(--ease-out),
+      border-color 200ms ease,
+      box-shadow 240ms var(--ease-out);
+  }
+
+  .hover-lift-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px -18px rgba(12, 35, 64, 0.16);
+  }
+
+  .hover-zoom-img {
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .group:hover .hover-zoom-img {
+    transform: scale(1.035);
+  }
+}
